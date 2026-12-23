@@ -711,6 +711,13 @@ class BotMan
             return $callback;
         }
 
+        if (is_array($callback)) {
+            [$class, $method] = $callback;
+            $command = $this->container ? $this->container->get($class) : new $class($this);
+
+            return [$command, $method];
+        }
+
         if (strpos($callback, '@') === false) {
             $callback = $this->makeInvokableAction($callback);
         }
